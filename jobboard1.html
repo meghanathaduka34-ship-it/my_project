@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Board</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        .header {
+            background: linear-gradient(to right, blue, deepskyblue);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .search-box {
+            text-align: center;
+            margin: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .jobs {
+            width: 80%;
+            margin: auto;
+        }
+
+        .job-card {
+            background: white;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px gray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Job Board</h1>
+        <h2>Find Your Dream Job</h2>
+        <p>Search and Apply for Jobs</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="search" placeholder="Search Job">
+        <button onclick="searchJob()">Find Job</button>
+    </div>
+
+    <div class="jobs" id="jobs">
+        <div class="job-card">Software Engineer - Google - Hyderabad <button>Apply</button></div>
+        <div class="job-card">Web Developer - Infosys - Bangalore <button>Apply</button></div>
+        <div class="job-card">Data Analyst - TCS - Mumbai <button>Apply</button></div>
+        <div class="job-card">Python Developer - Wipro - Pune <button>Apply</button></div>
+        <div class="job-card">Java Developer - Accenture - Chennai <button>Apply</button></div>
+    </div>
+
+<script>
+function searchJob() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let jobs = document.getElementsByClassName("job-card");
+
+    for (let i = 0; i < jobs.length; i++) {
+        if (jobs[i].innerText.toLowerCase().includes(input)) {
+            jobs[i].style.display = "block";
+        } else {
+            jobs[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
